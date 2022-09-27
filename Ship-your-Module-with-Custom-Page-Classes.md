@@ -38,7 +38,7 @@ class CachePage extends Page
   public function migrate()
   {
     $rm = $this->rockmigrations();
-    $rm->setTemplateData($this, [
+    $rm->setTemplateData(self::tpl, [
       'noSettings' => true, // hide settings tab
       'fields' => [
         'title' => [
