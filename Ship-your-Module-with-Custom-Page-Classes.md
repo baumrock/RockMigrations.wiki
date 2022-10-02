@@ -22,7 +22,7 @@ namespace Products;
 use ProcessWire\Page;
 use RockMigrations\MagicPage;
 
-class CachePage extends Page
+class Product extends Page
 {
   use MagicPage;
 
