@@ -4,6 +4,13 @@ The problem here is that you need a parent page and child pages, for example the
 
 ```php
 // in Products.module.php
+
+init() {
+  /** @var RockMigrations $rm */
+  $rm = $this->wire->modules->get('RockMigrations');
+  $rm->require(__DIR__."/classes"); // to a require_once for all files in classes folder
+}
+
 migrate() {
   /** @var RockMigrations $rm */
   $rm = $this->wire->modules->get('RockMigrations');
@@ -45,6 +52,7 @@ class Product extends Page
           'label' => 'Product Title',
         ],
       ],
+      'pageClass' => '\Products\Product',
     ]);
   }
 }
