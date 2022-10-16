@@ -8,6 +8,7 @@ The problem here is that you need a parent page and child pages, for example the
 init() {
   /** @var RockMigrations $rm */
   $rm = $this->wire->modules->get('RockMigrations');
+  $rm->watch($this);
   $rm->require(__DIR__."/classes"); // do a require_once for all files in classes folder
 }
 
