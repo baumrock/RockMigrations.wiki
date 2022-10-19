@@ -8,6 +8,8 @@ See the video here:
 
 <br>
 
+See the navigation on the right!
+
 ## QuickStart
 
 The first thing I always do is to add this to my development config ([see here how to manage different configs for dev/live](https://processwire.com/talk/topic/18719-maintain-separate-configs-for-livedev-like-a-boss/)):
