@@ -1,5 +1,7 @@
 # Magic Page Classes
 
+Note that all below only works if the template of the pageclass does already exist! See [here how to use the `migratePageClasses` method](https://github.com/baumrock/RockMigrations/wiki/Ship-your-Module-with-Custom-Page-Classes).
+
 ## Introduction
 
 If you are not using [custom page classes](https://processwire.com/blog/posts/pw-3.0.152/#new-ability-to-specify-custom-page-classes) yet I highly recommend to start using them now! Without them every page is a "stupid" page object, but when using custom page classes you add so much more logic to your code and suddenly every event is an EventPage and every newsitem is a NewsPage. You avoid hook-hell and your IDE can assist you because it suddenly understands your code!
