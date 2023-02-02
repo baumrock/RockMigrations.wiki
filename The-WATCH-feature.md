@@ -1,14 +1,12 @@
 RockMigrations comes with a feature to watch files for changes.
 
-# Intro
-
-## What does that mean?
+# What does that mean?
 
 If a watched file is changed, RockMigrations will detect that change and will run the migrations that are defined in that file on the next reload of the page. Not more, not less.
 
 If you have RockFrontend installed, then the changed file will trigger a reload automatically, which will then run all the migrations that are inside the changed file. All other migrations will NOT run!
 
-## What does that NOT mean?
+# What does that NOT mean?
 
 It does NOT mean, that RockMigrations watches for changes that you apply via GUI in the ProcessWire backend.
 
