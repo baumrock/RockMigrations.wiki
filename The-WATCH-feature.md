@@ -20,3 +20,5 @@ You have several options to tell RockMigrations to watch a file for changes:
 - Use `$rm->watch("/path/to/your/file");` on init() of a module
 - Let your Custom Page Class use the MagicPage class (see docs in the wiki)
 - Add a migrate file to your module, like `/site/modules/YourModule/YourModule.migrate.php`
+
+Note that module migrate files (`YourModule.migrate.php`) are ignored if the corresponding Module is not yet installed!
