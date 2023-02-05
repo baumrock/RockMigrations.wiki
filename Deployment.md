@@ -1,6 +1,20 @@
 # Deployments
 
-You can use RockMigrations to easily create fully automated CI/CD pipelines for Github. It only takes these simple steps:
+You can use RockMigrations to easily create fully automated CI/CD pipelines for Github/Gitlab.
+
+The resulting folder structure will look like this:
+
+<img src=https://i.imgur.com/OdyjJi4.png>
+
+- You can define the number of releases in the file `/site/deploy.php` (see code below).
+- The `current` symlink will link to the latest release by default
+- The `shared` folder will contain the persistent data shared across all releases (like `site/assets/files` and `site/config-local.php`).
+
+If a deployment goes wrong or you encounter bugs you can manually update the symlink to the latest working version and your site or app will instantly be up and running again. RockMigrations will also try to create a DB dump before deploying the new version. Instructions for both features are in the deployment log:
+
+![image](https://user-images.githubusercontent.com/8488586/216834563-d1ff4cc1-726d-4c8e-ac34-b90839fbf5e6.png)
+
+# Setup
 
 - Setup SSH keys and add secrets to your repository
 - Create workflow yaml file
