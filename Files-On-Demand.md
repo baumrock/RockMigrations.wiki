@@ -6,7 +6,7 @@ Keeping all instances in sync manually is a tedious task, so RockMigrations come
 $config->filesOnDemand = 'https://yoursite.com/';
 ```
 
-If you add that line to your PW config-local.php file (see [docs](config.php-and-config-local.php)) then RockMigrations will try to download all assets that are requested from the PW API. The technique comes from Ryan and was described [here](https://processwire.com/blog/posts/pw-3.0.137/#on-demand-mirroring-of-remote-web-server-files-to-your-dev-environment)).
+If you add that line to your PW config-local.php file (see [docs](Setting-up-different-config.php-files)) then RockMigrations will try to download all assets that are requested from the PW API. The technique comes from Ryan and was described [here](https://processwire.com/blog/posts/pw-3.0.137/#on-demand-mirroring-of-remote-web-server-files-to-your-dev-environment)).
 
 The feature will work both for the frontend (eg showing an image gallery) and the backend of your site (eg when editing the page where you can upload and manage files in an image field).
 
