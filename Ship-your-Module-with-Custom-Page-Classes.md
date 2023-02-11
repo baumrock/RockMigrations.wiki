@@ -33,3 +33,37 @@ See this example of my CRM module:
     $rm->createPage("Invoices", "invoices", Invoices::tpl, $root, ['hidden', 'locked']);
   }
 ```
+
+Example of `Accounting.php`
+
+```php
+<?php
+
+namespace RockCRM;
+
+use ProcessWire\Page;
+use RockMigrations\MagicPage;
+
+class Accounting extends Page
+{
+  use MagicPage;
+
+  const tpl = "rockcrm_accounting";
+  const prefix = "rockcrm_accounting_";
+
+  public function migrate()
+  {
+    $rm = $this->rockmigrations();
+    $rm->migrate([
+      'fields' => [],
+      'templates' => [
+        self::tpl => [
+          'parentTemplates' => [
+            RootPage::tpl,
+          ],
+        ],
+      ],
+    ]);
+  }
+}
+```
