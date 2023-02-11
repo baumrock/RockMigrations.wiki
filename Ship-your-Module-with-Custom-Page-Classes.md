@@ -27,12 +27,17 @@ See this example of my CRM module:
     // this will create all templates for your pageclasses
     // you need to define the "tpl" constand for every file!
     // eg the file Invoice.php must have Invoice::tpl defined
+    // the second parameter is the namespace, the third is the tag for all templates
     $rm->migratePageClasses(__DIR__ . "/classes", "RockCRM", "RockCRM");
+
+    // now that all templates exist we can create some pages
     $root = $rm->createPage("RockCRM", "rockcrm", RootPage::tpl, 1, ['hidden', 'locked']);
     $rm->createPage("Accounting", "accounting", Accounting::tpl, $root, ['hidden', 'locked']);
     $rm->createPage("Invoices", "invoices", Invoices::tpl, $root, ['hidden', 'locked']);
   }
 ```
+
+![image](https://user-images.githubusercontent.com/8488586/218277366-02548ff4-86c8-4d9f-8c1b-3726fc5dfce7.png)
 
 Example of `Accounting.php`
 
