@@ -1,62 +1,35 @@
-A very common use case is that you want to store some data (pages) with your module. For example you want to save blog posts from your Blog-Module or you want to store products from your Products-Module.
+A very common use case is that you want to store some data (pages) with your module. For example you want to create a blog module that enables the user to create blogposts or you want to create a shop module that enables the user to create products.
 
-The problem here is that you need a parent page and child pages, for example the parent page could have template `products` and the child pages could have the template `product`. Often these two templates are connected and depend on each other, so you need to control them from a separate place and not from within their own `migrate()` method. I'm always doing that from within the module's `migrate()` method that is also responsible for creating those two templates:
+As of version 2.16.0 this has become a lot simpler: Just create a `/classes` folder in your module's root folder (eg `/site/modules/YourModule/classes`) and then make sure to `require` those files and to `migrate` all templates.
 
-```php
-// in Products.module.php
-
-init() {
-  /** @var RockMigrations $rm */
-  $rm = $this->wire->modules->get('RockMigrations');
-  $rm->watch($this);
-  $rm->require(__DIR__."/classes"); // do a require_once for all files in classes folder
-}
-
-migrate() {
-  /** @var RockMigrations $rm */
-  $rm = $this->wire->modules->get('RockMigrations');
-  $rm->migratePageClasses(__DIR__ . "/classes", "Products"); // 2nd param = namespace
-  $rm->setParentChild(Products::tpl, Product::tpl);
-}
-```
-
-And in Product.php:
+See this example of my CRM module:
 
 ```php
-<?php
-
-namespace Products;
-
-use ProcessWire\Page;
-use RockMigrations\MagicPage;
-
-class Product extends Page
-{
-  use MagicPage;
-
-  const tpl = Products::prefix . "product";
-
-  // example onCreate method (optional)
-  public function onCreate()
+  // /site/modules/RockCRM.module.php
+  public function init()
   {
-    $this->status = 1; // auto-publish
-    $this->name = $this->wire->pages->names()->uniqueRandomPageName();
+    $this->wire('rockcrm', $this);
+    /** @var RockMigrations $rm */
+    $rm = $this->wire->modules->get('RockMigrations');
+
+    // watch this file for changes (triggers page reloads on file save)
+    $rm->watch($this);
+
+    // load all pageclasses (so that all classes are ready to use)
+    $rm->require(__DIR__ . "/classes");
   }
 
   public function migrate()
   {
-    $rm = $this->rockmigrations();
-    $rm->setTemplateData(self::tpl, [
-      'noSettings' => true, // hide settings tab
-      'fields' => [
-        'title' => [
-          'label' => 'Product Title',
-        ],
-      ],
-      'pageClass' => '\Products\Product',
-    ]);
-  }
-}
-```
+    /** @var RockMigrations $rm */
+    $rm = $this->wire->modules->get('RockMigrations');
 
-Because we are making the Product-Page a MagicPage it will automatically be watched for changes by RockMigrations and it will automatically trigger `migrate()` whenever the file is changed.
+    // this will create all templates for your pageclasses
+    // you need to define the "tpl" constand for every file!
+    // eg the file Invoice.php must have Invoice::tpl defined
+    $rm->migratePageClasses(__DIR__ . "/classes", "RockCRM", "RockCRM");
+    $root = $rm->createPage("RockCRM", "rockcrm", RootPage::tpl, 1, ['hidden', 'locked']);
+    $rm->createPage("Accounting", "accounting", Accounting::tpl, $root, ['hidden', 'locked']);
+    $rm->createPage("Invoices", "invoices", Invoices::tpl, $root, ['hidden', 'locked']);
+  }
+```
