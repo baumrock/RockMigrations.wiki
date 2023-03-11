@@ -138,7 +138,7 @@ Your workflow should copy files but fail at step `Trigger RockMigrations Deploym
 ```php
 // code site/deploy.php
 <?php namespace RockMigrations;
-require_once __DIR__."/modules/RockMigrations/Deployment.php";
+require_once __DIR__."/modules/RockMigrations/classes/Deployment.php";
 $deploy = new Deployment($argv, "/path/to/your/deployments");
 // custom settings go here
 $deploy->run();
