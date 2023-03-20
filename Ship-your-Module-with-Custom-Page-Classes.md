@@ -1,6 +1,6 @@
 A very common use case is that you want to store some data (pages) with your module. For example you want to create a blog module that enables the user to create blogposts or you want to create a shop module that enables the user to create products.
 
-As of version 2.16.0 this has become a lot simpler: Just create a `/classes` folder in your module's root folder (eg `/site/modules/YourModule/classes`) and then make sure to `require` those files and to `migrate` all templates.
+As of version 2.16.0 this has become a lot simpler: Just create a `/classes` folder in your module's root folder (eg `/site/modules/YourModule/classes`) and then make sure to `autoload` those files via PW's classLoader and to `migrate` all templates.
 
 See this example of my CRM module:
 
