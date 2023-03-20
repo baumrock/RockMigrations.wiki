@@ -15,8 +15,8 @@ See this example of my CRM module:
     // watch this file for changes (triggers page reloads on file save)
     $rm->watch($this);
 
-    // load all pageclasses (so that all classes are ready to use)
-    $rm->require(__DIR__ . "/classes");
+    // add PW classloader so that it finds our custom page classes
+    $this->wire->classLoader->addNamespace("RockCRM", __DIR__ . "/classes");
   }
 
   public function migrate()
@@ -25,15 +25,20 @@ See this example of my CRM module:
     $rm = $this->wire->modules->get('RockMigrations');
 
     // this will create all templates for your pageclasses
-    // you need to define the "tpl" constand for every file!
+    // you need to define the "tpl" constant for every file!
     // eg the file Invoice.php must have Invoice::tpl defined
     // the second parameter is the namespace, the third is the tag for all templates
+    // with this method call every pageclasses migrate() method will be triggered!
     $rm->migratePageClasses(__DIR__ . "/classes", "RockCRM", "RockCRM");
 
     // now that all templates exist we can create some pages
-    $root = $rm->createPage("RockCRM", "rockcrm", RootPage::tpl, 1, ['hidden', 'locked']);
-    $rm->createPage("Accounting", "accounting", Accounting::tpl, $root, ['hidden', 'locked']);
-    $rm->createPage("Invoices", "invoices", Invoices::tpl, $root, ['hidden', 'locked']);
+    $root = $rm->createPage(
+      template: RootPage::tpl,
+      parent: 1,
+      name: 'rockcrm',
+      title: 'RockCRM Root Page',
+      status: ['hidden', 'locked']
+    );
   }
 ```
 
