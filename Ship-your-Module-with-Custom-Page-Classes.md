@@ -1,24 +1,20 @@
-NOTE: This is an advanced topic and the recommended workflow might change in the future.
-
 A very common use case is that you want to store some data (pages) with your module. For example you want to create a blog module that enables the user to create blogposts or you want to create a shop module that enables the user to create products.
 
-As of version 2.16.0 this has become a lot simpler: Just create a `/classes` folder in your module's root folder (eg `/site/modules/YourModule/classes`) and then make sure to `autoload` those files via PW's classLoader and to `migrate` all templates.
-
-See this example of my CRM module:
+As of version 3.28 this has become a lot simpler: Just create a `/classes` folder in your module's root folder (eg `/site/modules/YourModule/classes`) and then make sure to `autoload` those files via RockMigrations pageClassLoader:
 
 ```php
-  // /site/modules/RockCRM.module.php
+  // /site/modules/Example.module.php
   public function init()
   {
-    $this->wire('rockcrm', $this);
     /** @var RockMigrations $rm */
     $rm = $this->wire->modules->get('RockMigrations');
 
     // watch this file for changes (triggers page reloads on file save)
     $rm->watch($this);
 
-    // add PW classloader so that it finds our custom page classes
-    $this->wire->classLoader->addNamespace("RockCRM", __DIR__ . "/classes");
+    // load all custom page classes from the /classes folder in this module
+    // all custom page classes are using the "ExampleModule" namespace
+    $rm->pageClassLoader(__DIR__ . "/classes", "ExampleModule");
   }
 
   public function migrate()
@@ -26,42 +22,32 @@ See this example of my CRM module:
     /** @var RockMigrations $rm */
     $rm = $this->wire->modules->get('RockMigrations');
 
-    // this will create all templates for your pageclasses
-    // you need to define the "tpl" constant for every file!
-    // eg the file Invoice.php must have Invoice::tpl defined
-    // the second parameter is the namespace, the third is the tag for all templates
-    // with this method call every pageclasses migrate() method will be triggered!
-    $rm->migratePageClasses(__DIR__ . "/classes", "RockCRM", "RockCRM");
-
-    // now that all templates exist we can create some pages
+    // in your migrate() method all new page classes will be available
     $root = $rm->createPage(
       template: RootPage::tpl,
       parent: 1,
-      name: 'rockcrm',
-      title: 'RockCRM Root Page',
+      name: 'example-module',
+      title: 'ExampleModule Root Page',
       status: ['hidden', 'locked']
     );
   }
 ```
 
-![image](https://user-images.githubusercontent.com/8488586/218277366-02548ff4-86c8-4d9f-8c1b-3726fc5dfce7.png)
-
-Example of `Accounting.php`
+Example of `/classes/RootPage.php`
 
 ```php
 <?php
 
-namespace RockCRM;
+namespace ExampleModule;
 
 use ProcessWire\Page;
 use RockMigrations\MagicPage;
 
-class Accounting extends Page
+class RootPage extends Page
 {
   use MagicPage;
 
-  const tpl = "rockcrm_accounting";
-  const prefix = "rockcrm_accounting_";
+  const tpl = "examplemodule_rootpage";
 
   public function migrate()
   {
@@ -70,9 +56,9 @@ class Accounting extends Page
       'fields' => [],
       'templates' => [
         self::tpl => [
-          'parentTemplates' => [
-            RootPage::tpl,
-          ],
+          // your template settings go here
+          // for example sort all children by id DESC
+          'sortfield' => '-id',
         ],
       ],
     ]);
