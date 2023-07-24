@@ -33,7 +33,7 @@ As of version 3.28 this has become a lot simpler: Just create a `/classes` folde
   }
 ```
 
-Example of `/classes/RootPage.php`
+Example of `/classes/RootPage.php` - note that we make this PageClass use the `MagicPage` trait so that it is automatically watched by RockMigrations. That means as soon as you change anything in your file RockMigrations will detect that change and run those migrations for you!
 
 ```php
 <?php
