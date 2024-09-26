@@ -1,1 +1,0 @@
-Docs moved to https://www.baumrock.com/en/processwire/modules/rockmigrations/docs/
